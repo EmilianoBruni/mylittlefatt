@@ -1,0 +1,32 @@
+# MyLittleFatt — compose di esempio
+# Il database NON è incluso: punta a un MariaDB esterno (host remoto o di rete).
+#
+# Uso:
+#   cd docker
+#   cp .env.example .env   # e modifica MYLF_DB_PASS
+#   docker compose up -d --build
+#
+# NOTE:
+# - network_mode: host → l'app raggiunge il DB dove vuoi e risponde sulla
+#   porta 3000 dell'host senza publish. Se preferisci bridge, togli
+#   network_mode e decommenta "ports".
+
+services:
+  mylittlefatt:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    image: ebruni/mylittlefatt:latest
+    container_name: mylittlefatt
+    restart: unless-stopped
+    network_mode: host
+    # ports:
+    #   - "3000:3000"
+    environment:
+      MYLF_HOST: "0.0.0.0"
+      MYLF_PORT: "3000"
+      MYLF_DB_HOST: "${MYLF_DB_HOST:-localhost}"
+      MYLF_DB_PORT: "${MYLF_DB_PORT:-3306}"
+      MYLF_DB_USER: "${MYLF_DB_USER:-mylittlefatt}"
+      MYLF_DB_PASS: "${MYLF_DB_PASS:-cambia-questa-password}"
+      MYLF_DB_NAME: "${MYLF_DB_NAME:-mylittlefatt}"

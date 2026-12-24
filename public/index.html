@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyLittleFatt</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">M</div>
+      <div>
+        <div class="brand">MyLittleFatt</div>
+        <div class="brand-sub">fatturazione semplice</div>
+      </div>
+    </div>
+    <nav id="nav">
+      <a data-view="dashboard" class="nav-item active">🏠 Home</a>
+      <a data-view="documenti" class="nav-item">📄 Elenco Documenti</a>
+      <a data-view="anagrafiche" class="nav-item">👥 Clienti / Fornitori</a>
+      <a data-view="articoli" class="nav-item">📦 Magazzino</a>
+      <a data-view="scadenzario" class="nav-item">📅 Scadenzario</a>
+      <a data-view="config" class="nav-item">⚙️ Configurazioni</a>
+    </nav>
+    <div class="sidebar-footer">MyLittleFatt · Fastify + MariaDB</div>
+  </aside>
+  <main id="main">
+    <header id="topbar">
+      <h1 id="page-title">Home</h1>
+      <div id="topbar-actions"></div>
+    </header>
+    <div id="content"></div>
+  </main>
+</div>
+<div id="modal-backdrop" class="hidden">
+  <div id="modal">
+    <div id="modal-header">
+      <span id="modal-title"></span>
+      <button id="modal-close" class="btn-icon">✕</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+<div id="toast" class="hidden"></div>
+<script src="/js/api.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/views/dashboard.js"></script>
+<script src="/js/views/documenti.js"></script>
+<script src="/js/views/documento.js"></script>
+<script src="/js/views/anagrafiche.js"></script>
+<script src="/js/views/articoli.js"></script>
+<script src="/js/views/scadenzario.js"></script>
+<script src="/js/views/config.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
